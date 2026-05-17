@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ClickíLeve - NAC Store</title>
+
+  <style>
+
+    :root{
+      --verde-ciano:#00bfa6bb;
+      --verde-ciano-escuro:#00897ba8;
+      --branco:#ffffff;
+      --cinza:#555;
+      --bg:#f0fdfb;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:var(--bg);
+    }
+
+    /* ================= HEADER ================= */
+
+    header{
+      width:100%;
+      background:linear-gradient(90deg,var(--verde-ciano),var(--verde-ciano-escuro));
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo{
+      color:white;
+      font-size:28px;
+      font-weight:bold;
+    }
+
+  
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:20px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#dffcf8;
+    }
+
+    /* ================= TITULO ================= */
+
+    h1{
+      text-align:center;
+      color:var(--verde-ciano);
+      margin:25px 0 10px;
+      font-size:30px;
+    }
+
+    .subtitulo{
+      text-align:center;
+      color:#444;
+      margin-bottom:20px;
+      font-size:15px;
+    }
+
+    /* ================= CARROSSEL ================= */
+
+    .carousel{
+      position:relative;
+      overflow:hidden;
+      width:66%;
+      height:180px;
+      margin:0 auto;
+      border-radius:12px;
+      box-shadow:0 5px 12px rgba(0,0,0,0.12);
+      background:white;
+    }
+
+    .carousel-track{
+      display:flex;
+      transition:transform 0.5s ease-in-out;
+    }
+
+    .carousel img{
+      width:100%;
+      height:180px;
+      flex-shrink:0;
+      object-fit:contain;
+      background:white;
+      padding:8px;
+    }
+
+    .carousel button{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:var(--verde-ciano);
+      border:none;
+      color:white;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .carousel button:hover{
+      background:var(--verde-ciano-escuro);
+    }
+
+    .prev{
+      left:10px;
+    }
+
+    .next{
+      right:10px;
+    }
+
+    /* ================= PRODUTOS ================= */
+
+    .container{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:18px;
+      padding:30px 20px;
+    }
+
+    .produto{
+      width:180px;
+      background:white;
+      border-radius:12px;
+      padding:10px;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      transition:0.3s;
+      border:2px solid transparent;
+    }
+
+    .produto:hover{
+      transform:translateY(-5px);
+      border-color:var(--verde-ciano);
+    }
+
+    .produto img{
+      width:100%;
+      height:100px;
+      object-fit:contain;
+      margin-bottom:8px;
+    }
+
+    .produto h2{
+      font-size:14px;
+      margin-bottom:6px;
+      color:var(--verde-ciano-escuro);
+      min-height:38px;
+    }
+
+    .produto p{
+      font-size:13px;
+      color:var(--cinza);
+      margin-bottom:6px;
+    }
+
+    .preco{
+      color:var(--verde-ciano-escuro);
+      font-size:20px;
+      font-weight:bold;
+      margin:8px 0;
+    }
+
+    .botao{
+      display:inline-block;
+      background:var(--verde-ciano);
+      color:white;
+      text-decoration:none;
+      padding:8px 14px;
+      border-radius:6px;
+      transition:0.3s;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    .botao:hover{
+      background:var(--verde-ciano-escuro);
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:linear-gradient(90deg,var(--verde-ciano),var(--verde-ciano-escuro));
+      color:white;
+      padding:25px 0 10px;
+      margin-top:30px;
+    }
+
+    .footer-container{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-around;
+      width:80%;
+      margin:auto;
+      gap:20px;
+    }
+
+    .footer-section{
+      flex:1 1 200px;
+    }
+
+    .footer-section h3{
+      margin-bottom:10px;
+    }
+
+    .footer-section p,
+    .footer-section li{
+      font-size:14px;
+      margin:5px 0;
+    }
+
+    .footer-section ul{
+      list-style:none;
+    }
+
+    .footer-section a{
+      color:white;
+      text-decoration:none;
+    }
+
+    .footer-section a:hover{
+      text-decoration:underline;
+    }
+
+    .social-icons img{
+      width:24px;
+      margin-right:10px;
+      filter:brightness(0) invert(1);
+    }
+
+    .footer-bottom{
+      text-align:center;
+      margin-top:20px;
+      border-top:1px solid rgba(255,255,255,0.3);
+      padding-top:10px;
+      font-size:13px;
+    }
+
+    /* ================= RESPONSIVO ================= */
+
+    @media(max-width:768px){
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .carousel{
+        width:90%;
+        height:160px;
+      }
+
+      .carousel img{
+        height:160px;
+      }
+
+      .produto{
+        width:160px;
+      }
+
+      .produto img{
+        height:90px;
+      }
+
+      .footer-container{
+        width:95%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">
+      <img src="img/clickileve.png" alt="" width="95"px>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Produtos</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <!-- TITULO -->
+
+  <h1>ClickíLeve - Seu site de ofertas</h1>
+
+  <p class="subtitulo">
+    Confira os melhores suplementos NAC em destaque
+  </p>
+
+  <!-- CARROSSEL -->
+
+  <div class="carousel">
+
+    <div class="carousel-track">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_746542-MLB93925476481_102025-V.webp"
+      alt="NAC Global Nutracêutica">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_921350-MLA100118382789_122025-T.webp"
+      alt="NAC Bionutri">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_924894-MLB110042549653_042026-T.webp"
+      alt="NAC 500mg">
+
+    </div>
+
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+  </div>
+
+  <!-- PRODUTOS -->
+
+  <div class="container">
+
+    <!-- PRODUTO 1 -->
+
+    <div class="produto">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_746542-MLB93925476481_102025-V.webp"
+      alt="NAC 1000mg">
+
+      <h2>NAC 1000mg 120caps</h2>
+
+      <p>
+        Suplemento antioxidante.
+      </p>
+
+      <p class="preco">
+        R$ 47,30
+      </p>
+
+      <a href="https://meli.la/1LjqFqb"
+      class="botao"
+      target="_blank">
+
+        Comprar
+
+      </a>
+
+    </div>
+
+    <!-- PRODUTO 2 -->
+
+    <div class="produto">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_640772-MLB110434732101_042026-T.webp"
+      alt="NAC Bionutri">
+
+      <h2>NAC 1000mg Bionutri</h2>
+
+      <p>
+        Alta concentração.
+      </p>
+
+      <p class="preco">
+        R$ 48,40
+      </p>
+
+      <a href="#" class="botao">
+        Comprar
+      </a>
+
+    </div>
+
+    <!-- PRODUTO 3 -->
+
+    <div class="produto">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_663658-MLB110586840230_052026-T.webp"
+      alt="NAC Vitalizy">
+
+      <h2>NAC 600mg Vitalizy</h2>
+
+      <p>
+        120 cápsulas.
+      </p>
+
+      <p class="preco">
+        R$ 29,13
+      </p>
+
+      <a href="#" class="botao">
+        Comprar
+      </a>
+
+    </div>
+
+    <!-- PRODUTO 4 -->
+
+    <div class="produto">
+
+      <img src="https://http2.mlstatic.com/D_Q_NP_2X_924894-MLB110042549653_042026-T.webp"
+      alt="NAC 500mg">
+
+      <h2>NAC 500mg Premium</h2>
+
+      <p>
+        Auxilia na imunidade.
+      </p>
+
+      <p class="preco">
+        R$ 39,90
+      </p>
+
+      <a href="#" class="botao">
+        Comprar
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-container">
+
+      <div class="footer-section">
+
+        <h3>ClickíLeve</h3>
+
+        <p>
+          Promoções especiais e produtos de qualidade para você.
+        </p>
+
+      </div>
+
+      <div class="footer-section">
+
+        <h3>Contato</h3>
+
+        <p>Email: contato@mktinfortech.com.br</p>
+
+        <p>Telefone: (13) 9 8118-8420</p>
+
+      </div>
+
+      <div class="footer-section">
+
+        <h3>Links Úteis</h3>
+
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+        </ul>
+
+      </div>
+
+      <div class="footer-section">
+
+        <h3>Siga-nos</h3>
+
+        <div class="social-icons">
+
+          <a href="https://www.instagram.com/clickilevi?igsh=NG93aXpiY2o5NXc3"
+          target="_blank">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png"
+            alt="Instagram">
+
+          </a>
+
+          <a href="https://tiktok.com/@clicklevi"
+          target="_blank">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png"
+            alt="TikTok">
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <p>
+        © 2026 ClickíLeve - Todos os direitos reservados.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- SCRIPT CARROSSEL -->
+
+  <script>
+
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+
+    const prevButton = document.querySelector('.prev');
+    const nextButton = document.querySelector('.next');
+
+    let index = 0;
+
+    function showSlide(i){
+
+      track.style.transform = `translateX(-${i * 100}%)`;
+
+    }
+
+    nextButton.addEventListener('click',()=>{
+
+      index = (index + 1) % slides.length;
+
+      showSlide(index);
+
+    });
+
+    prevButton.addEventListener('click',()=>{
+
+      index = (index - 1 + slides.length) % slides.length;
+
+      showSlide(index);
+
+    });
+
+    // Auto-play
+
+    setInterval(()=>{
+
+      index = (index + 1) % slides.length;
+
+      showSlide(index);
+
+    },4000);
+
+  </script>
+
+</body>
+</html>
